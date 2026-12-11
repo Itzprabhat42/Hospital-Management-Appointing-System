@@ -1,0 +1,3728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MediCare Hospital Appointment System</title>
+
+<style>
+
+/* =========================================================
+   MEDICARE HOSPITAL APPOINTMENT SYSTEM
+   SINGLE FILE VERSION
+   HTML + CSS + JAVASCRIPT
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --blue:#1769ff;
+    --dark-blue:#0d47b8;
+    --light-blue:#edf5ff;
+    --dark:#14213d;
+    --text:#24324a;
+    --muted:#78869a;
+    --border:#e3eaf3;
+    --white:#ffffff;
+    --green:#12b886;
+    --orange:#f59e0b;
+    --red:#ef4444;
+    --bg:#f6f9fd;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    height:76px;
+    background:white;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    cursor:pointer;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    background:var(--blue);
+    color:white;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.logo-text b{
+    display:block;
+    font-size:18px;
+    color:var(--dark);
+}
+
+.logo-text small{
+    color:var(--muted);
+    font-size:10px;
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    color:#637189;
+    text-decoration:none;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--blue);
+}
+
+.nav-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    border:none;
+    padding:12px 18px;
+    border-radius:9px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+    transition:.2s;
+}
+
+.btn-primary{
+    background:var(--blue);
+    color:white;
+}
+
+.btn-primary:hover{
+    background:var(--dark-blue);
+    transform:translateY(-1px);
+}
+
+.btn-outline{
+    background:white;
+    color:var(--blue);
+    border:1px solid #d7e1ef;
+}
+
+.btn-outline:hover{
+    background:var(--light-blue);
+}
+
+/* ================= PAGE SYSTEM ================= */
+
+.page{
+    display:none;
+}
+
+.page.active-page{
+    display:block;
+}
+
+/* ================= HOME ================= */
+
+.hero{
+    min-height:590px;
+    background:linear-gradient(135deg,#f8fbff,#e8f2ff);
+    display:flex;
+    align-items:center;
+}
+
+.hero-container{
+    width:88%;
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+}
+
+.hero-left{
+    width:55%;
+}
+
+.badge{
+    display:inline-block;
+    color:var(--blue);
+    font-size:11px;
+    font-weight:bold;
+    letter-spacing:1.5px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:54px;
+    line-height:1.08;
+    color:var(--dark);
+}
+
+.hero h1 span{
+    color:var(--blue);
+}
+
+.hero p{
+    margin-top:22px;
+    font-size:17px;
+    line-height:1.7;
+    color:var(--muted);
+    max-width:650px;
+}
+
+.hero-search{
+    margin-top:28px;
+    background:white;
+    padding:7px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    display:flex;
+    max-width:650px;
+    box-shadow:0 15px 35px rgba(30,80,130,.08);
+}
+
+.hero-search input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:12px;
+    font-size:14px;
+}
+
+.hero-points{
+    margin-top:18px;
+    display:flex;
+    gap:20px;
+    color:#6c7b90;
+    font-size:12px;
+}
+
+.hero-right{
+    width:420px;
+    height:420px;
+    background:#dcecff;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    font-size:170px;
+}
+
+.float-card{
+    position:absolute;
+    background:white;
+    border-radius:13px;
+    padding:14px 17px;
+    box-shadow:0 15px 35px rgba(20,50,90,.12);
+    font-size:12px;
+}
+
+.float-card small{
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+}
+
+.float-one{
+    top:55px;
+    right:-20px;
+}
+
+.float-two{
+    bottom:50px;
+    left:-25px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    background:white;
+    border-block:1px solid var(--border);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+}
+
+.stat{
+    text-align:center;
+    padding:25px;
+    border-right:1px solid var(--border);
+}
+
+.stat strong{
+    display:block;
+    font-size:26px;
+    color:var(--dark);
+}
+
+.stat span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= COMMON ================= */
+
+.container{
+    width:88%;
+    max-width:1200px;
+    margin:auto;
+}
+
+.section{
+    padding:70px 0;
+}
+
+.section-title{
+    margin-bottom:30px;
+}
+
+.section-title h2{
+    font-size:34px;
+    color:var(--dark);
+    margin-top:7px;
+}
+
+.section-title p{
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:22px;
+}
+
+.card:hover{
+    border-color:#bcd4fa;
+}
+
+.special-icon{
+    width:46px;
+    height:46px;
+    border-radius:12px;
+    background:var(--light-blue);
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:var(--dark);
+    margin-bottom:7px;
+}
+
+.card p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.cta{
+    margin-top:60px;
+    background:linear-gradient(110deg,#0d5be7,#2783ff);
+    color:white;
+    border-radius:20px;
+    padding:40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.cta h2{
+    margin-top:8px;
+    font-size:30px;
+}
+
+.white{
+    background:white;
+    color:var(--blue);
+}
+
+/* ================= PAGE HEADER ================= */
+
+.page-header{
+    padding:60px 0 35px;
+}
+
+.page-header h1{
+    font-size:43px;
+    color:var(--dark);
+    margin-top:8px;
+}
+
+.page-header p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+/* ================= DOCTORS ================= */
+
+.doctor-tools{
+    display:flex;
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.doctor-tools input,
+.doctor-tools select{
+    padding:13px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+    outline:none;
+}
+
+.doctor-tools input{
+    flex:1;
+}
+
+.doctor-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:20px;
+}
+
+.doctor-top{
+    display:flex;
+    gap:15px;
+}
+
+.doctor-avatar{
+    width:80px;
+    height:95px;
+    border-radius:13px;
+    background:#eaf3ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:50px;
+}
+
+.doctor-info{
+    flex:1;
+}
+
+.doctor-info h3{
+    color:var(--dark);
+    margin-bottom:5px;
+}
+
+.speciality{
+    color:var(--blue);
+    font-size:12px;
+    font-weight:bold;
+}
+
+.rating{
+    margin-top:9px;
+    font-size:12px;
+}
+
+.rating span{
+    color:#f59e0b;
+}
+
+.doctor-meta{
+    margin-top:8px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.doctor-card .btn{
+    width:100%;
+    margin-top:17px;
+}
+
+/* ================= FORMS ================= */
+
+.auth-page{
+    min-height:calc(100vh - 76px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:50px 20px;
+    background:linear-gradient(135deg,#f7fbff,#eaf3ff);
+}
+
+.auth-box{
+    width:900px;
+    max-width:100%;
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 25px 70px rgba(30,70,110,.12);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+}
+
+.auth-left{
+    background:linear-gradient(145deg,#0d5be7,#2984ff);
+    color:white;
+    padding:45px;
+    display:flex;
+    justify-content:center;
+    flex-direction:column;
+}
+
+.auth-left h1{
+    font-size:37px;
+    line-height:1.15;
+    margin:15px 0;
+}
+
+.auth-left p{
+    line-height:1.7;
+    color:#dceaff;
+}
+
+.auth-points{
+    display:grid;
+    gap:13px;
+    margin-top:28px;
+    font-size:13px;
+}
+
+.auth-form{
+    padding:45px;
+}
+
+.auth-form h2{
+    color:var(--dark);
+    margin:8px 0;
+    font-size:29px;
+}
+
+.muted{
+    color:var(--muted);
+}
+
+.form-group{
+    margin-top:17px;
+}
+
+.form-group label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:7px;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:13px;
+    border:1px solid #dce5ef;
+    border-radius:9px;
+    outline:none;
+    background:white;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    border-color:var(--blue);
+}
+
+.full{
+    width:100%;
+    margin-top:20px;
+}
+
+.switch{
+    text-align:center;
+    margin-top:18px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.switch a{
+    color:var(--blue);
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ================= BOOKING ================= */
+
+.booking-layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:22px;
+}
+
+.booking-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:27px;
+}
+
+.slots{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+
+.slot{
+    padding:12px;
+    background:#f7faff;
+    border:1px solid #dce7f5;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.slot:hover,
+.slot.selected{
+    background:var(--blue);
+    color:white;
+    border-color:var(--blue);
+}
+
+.summary-box{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+    height:max-content;
+}
+
+.summary-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+.summary-row:last-child{
+    border-bottom:none;
+}
+
+/* ================= APPOINTMENT ================= */
+
+.queue-layout{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:22px;
+}
+
+.queue-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px;
+}
+
+.status{
+    display:inline-block;
+    background:#e8fff7;
+    color:#0a9f72;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.token{
+    width:155px;
+    height:155px;
+    margin:25px auto 10px;
+    border-radius:50%;
+    background:#edf5ff;
+    color:var(--blue);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    font-weight:bold;
+}
+
+.center{
+    text-align:center;
+}
+
+.progress{
+    height:9px;
+    background:#e9eff7;
+    border-radius:20px;
+    margin-top:25px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    background:var(--blue);
+    width:55%;
+    transition:.4s;
+}
+
+.queue-stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:25px;
+}
+
+.queue-stat{
+    background:#f8fbff;
+    border-radius:12px;
+    padding:18px;
+    text-align:center;
+}
+
+.queue-stat strong{
+    display:block;
+    color:var(--dark);
+    font-size:28px;
+}
+
+.queue-stat span{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:5px;
+    display:block;
+}
+
+.timeline{
+    margin-top:25px;
+}
+
+.timeline-item{
+    position:relative;
+    padding:0 0 25px 35px;
+}
+
+.timeline-item:before{
+    content:"";
+    position:absolute;
+    left:7px;
+    top:5px;
+    width:11px;
+    height:11px;
+    background:var(--blue);
+    border-radius:50%;
+}
+
+.timeline-item:after{
+    content:"";
+    position:absolute;
+    left:11px;
+    top:17px;
+    width:3px;
+    height:50px;
+    background:#dbe7f6;
+}
+
+.timeline-item:last-child:after{
+    display:none;
+}
+
+.timeline-item b{
+    display:block;
+    color:var(--dark);
+    font-size:13px;
+}
+
+.timeline-item small{
+    display:block;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:230px 1fr;
+    min-height:calc(100vh - 76px);
+}
+
+.sidebar{
+    background:white;
+    border-right:1px solid var(--border);
+    padding:25px 15px;
+}
+
+.sidebar a{
+    display:block;
+    padding:13px 15px;
+    color:#66758a;
+    text-decoration:none;
+    border-radius:9px;
+    margin-bottom:5px;
+    font-size:13px;
+    cursor:pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:#edf5ff;
+    color:var(--blue);
+    font-weight:bold;
+}
+
+.dashboard-main{
+    padding:45px;
+}
+
+.dashboard-main h1{
+    color:var(--dark);
+    margin-top:8px;
+}
+
+.metrics{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:25px 0;
+}
+
+.metric{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+}
+
+.metric span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.metric strong{
+    display:block;
+    font-size:27px;
+    margin-top:7px;
+    color:var(--dark);
+}
+
+.dashboard-appointment{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:25px;
+}
+
+.dash-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.table{
+    margin-top:22px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,
+td{
+    text-align:left;
+    padding:15px;
+    border-bottom:1px solid var(--border);
+    font-size:12px;
+}
+
+th{
+    background:#f8fbff;
+    color:#637189;
+}
+
+.pill{
+    padding:5px 9px;
+    border-radius:15px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.confirmed{
+    background:#e8fff7;
+    color:#0a9f72;
+}
+
+.pending{
+    background:#fff7e6;
+    color:#c57b00;
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#17243d;
+    color:white;
+    padding:15px 20px;
+    border-radius:10px;
+    font-size:13px;
+    display:none;
+    z-index:9999;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.toast.show{
+    display:block;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#101c31;
+    color:#9aa8bb;
+    padding:25px 6%;
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero-container{
+        flex-direction:column;
+        padding:70px 0;
+    }
+
+    .hero-left{
+        width:100%;
+    }
+
+    .hero-right{
+        width:300px;
+        height:300px;
+        font-size:120px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .booking-layout,
+    .queue-layout{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .sidebar{
+        display:none;
+    }
+
+    .dashboard-main{
+        padding:30px 5%;
+    }
+
+    .metrics{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+@media(max-width:650px){
+
+    .navbar{
+        padding:0 4%;
+    }
+
+    .nav-buttons .btn-outline{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero-points{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .stats{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .auth-box{
+        grid-template-columns:1fr;
+    }
+
+    .auth-left{
+        display:none;
+    }
+
+    .slots{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .metrics{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .cta{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .doctor-tools{
+        flex-direction:column;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:8px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <div
+        class="logo"
+        onclick="showPage('home')"
+    >
+
+        <div class="logo-icon">
+            ✚
+        </div>
+
+        <div class="logo-text">
+
+            <b>MediCare</b>
+
+            <small>
+                Healthcare made simple
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <nav class="nav-links">
+
+        <a
+            id="nav-home"
+            onclick="showPage('home')"
+        >
+            Home
+        </a>
+
+        <a
+            id="nav-doctors"
+            onclick="showPage('doctors')"
+        >
+            Doctors
+        </a>
+
+        <a
+            id="nav-booking"
+            onclick="showPage('booking')"
+        >
+            Appointments
+        </a>
+
+        <a
+            id="nav-dashboard"
+            onclick="showPage('dashboard')"
+        >
+            Dashboard
+        </a>
+
+    </nav>
+
+
+    <div class="nav-buttons">
+
+        <button
+            class="btn btn-outline"
+            onclick="showPage('login')"
+        >
+            Log in
+        </button>
+
+        <button
+            class="btn btn-primary"
+            onclick="showPage('booking')"
+        >
+            Book Appointment
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HOME PAGE
+===================================================== -->
+
+<section
+    id="home"
+    class="page active-page"
+>
+
+
+    <div class="hero">
+
+        <div class="hero-container">
+
+
+            <div class="hero-left">
+
+                <span class="badge">
+                    SMART HOSPITAL APPOINTMENTS
+                </span>
+
+
+                <h1>
+
+                    Your healthcare,
+
+                    <br>
+
+                    <span>
+                        without the waiting.
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    Find doctors, book your appointment
+                    and track your live queue position —
+                    so you know when your turn is coming.
+
+                </p>
+
+
+                <div class="hero-search">
+
+                    <input
+                        placeholder="Search doctor or specialty..."
+                    >
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="showPage('doctors')"
+                    >
+                        Find Doctor
+                    </button>
+
+                </div>
+
+
+                <div class="hero-points">
+
+                    <span>
+                        ✓ Verified doctors
+                    </span>
+
+                    <span>
+                        ✓ Live queue tracking
+                    </span>
+
+                    <span>
+                        ✓ Easy booking
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-right">
+
+                👩‍⚕️
+
+
+                <div class="float-card float-one">
+
+                    ✓ Appointment confirmed
+
+                    <small>
+                        Today · 10:30 AM
+                    </small>
+
+                </div>
+
+
+                <div class="float-card float-two">
+
+                    <b>
+                        7 patients ahead
+                    </b>
+
+                    <small>
+                        Estimated wait · 84 minutes
+                    </small>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <strong>
+                50+
+            </strong>
+
+            <span>
+                Specialist doctors
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong>
+                12
+            </strong>
+
+            <span>
+                Departments
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong>
+                10k+
+            </strong>
+
+            <span>
+                Patients served
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <strong>
+                4.8/5
+            </strong>
+
+            <span>
+                Patient rating
+            </span>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="container section">
+
+
+        <div class="section-title">
+
+            <span class="badge">
+                SPECIALTIES
+            </span>
+
+            <h2>
+                Find the right care
+            </h2>
+
+            <p>
+                Choose a department based on your healthcare needs.
+            </p>
+
+        </div>
+
+
+        <div class="grid">
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ♡
+                </div>
+
+                <h3>
+                    Cardiology
+                </h3>
+
+                <p>
+                    Heart and blood vessel care.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ✦
+                </div>
+
+                <h3>
+                    Dermatology
+                </h3>
+
+                <p>
+                    Skin, hair and nail care.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ⌁
+                </div>
+
+                <h3>
+                    Orthopedics
+                </h3>
+
+                <p>
+                    Bone, muscle and joint care.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ◉
+                </div>
+
+                <h3>
+                    Neurology
+                </h3>
+
+                <p>
+                    Brain and nervous system care.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ♡
+                </div>
+
+                <h3>
+                    Pediatrics
+                </h3>
+
+                <p>
+                    Healthcare for children.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="special-icon">
+                    ✚
+                </div>
+
+                <h3>
+                    General Medicine
+                </h3>
+
+                <p>
+                    Everyday health concerns.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="cta">
+
+            <div>
+
+                <span class="badge" style="color:#d9e9ff">
+                    NO MORE GUESSING
+                </span>
+
+                <h2>
+                    Know when your turn is coming.
+                </h2>
+
+            </div>
+
+
+            <button
+                class="btn white"
+                onclick="showPage('booking')"
+            >
+                Book Appointment →
+            </button>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
+
+<section
+    id="login"
+    class="page"
+>
+
+
+    <div class="auth-page">
+
+
+        <div class="auth-box">
+
+
+            <div class="auth-left">
+
+                <span class="badge" style="color:#dbeaff">
+                    WELCOME BACK
+                </span>
+
+                <h1>
+                    Your care journey,
+                    all in one place.
+                </h1>
+
+                <p>
+                    Manage appointments, track your queue
+                    and keep your healthcare information organized.
+                </p>
+
+
+                <div class="auth-points">
+
+                    <span>
+                        ✓ Book appointments online
+                    </span>
+
+                    <span>
+                        ✓ Track your live queue
+                    </span>
+
+                    <span>
+                        ✓ View appointment history
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-form">
+
+                <span class="badge">
+                    PATIENT PORTAL
+                </span>
+
+                <h2>
+                    Welcome back
+                </h2>
+
+                <p class="muted">
+                    Log in to continue.
+                </p>
+
+
+                <form
+                    onsubmit="loginUser(event)"
+                >
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Email address
+                        </label>
+
+                        <input
+                            id="loginEmail"
+                            type="email"
+                            placeholder="you@example.com"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            placeholder="Enter password"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Login as
+                        </label>
+
+                        <select>
+
+                            <option>
+                                Patient
+                            </option>
+
+                            <option>
+                                Doctor
+                            </option>
+
+                            <option>
+                                Admin
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary full"
+                    >
+                        Log In
+                    </button>
+
+
+                </form>
+
+
+                <p class="switch">
+
+                    Don't have an account?
+
+                    <a onclick="showPage('register')">
+                        Create one
+                    </a>
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     REGISTER PAGE
+===================================================== -->
+
+<section
+    id="register"
+    class="page"
+>
+
+
+    <div class="auth-page">
+
+
+        <div class="auth-box">
+
+
+            <div class="auth-left">
+
+                <span
+                    class="badge"
+                    style="color:#dbeaff"
+                >
+                    CREATE ACCOUNT
+                </span>
+
+                <h1>
+                    Take control of your appointments.
+                </h1>
+
+                <p>
+                    Create a patient account and get
+                    a simpler way to manage hospital visits.
+                </p>
+
+
+                <div class="auth-points">
+
+                    <span>
+                        ✓ Faster appointment booking
+                    </span>
+
+                    <span>
+                        ✓ Live waiting-time updates
+                    </span>
+
+                    <span>
+                        ✓ One place for your visits
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="auth-form">
+
+                <span class="badge">
+                    NEW PATIENT
+                </span>
+
+                <h2>
+                    Create your account
+                </h2>
+
+                <p class="muted">
+                    It takes less than a minute.
+                </p>
+
+
+                <form
+                    onsubmit="registerUser(event)"
+                >
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            id="registerName"
+                            required
+                            placeholder="Your full name"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Email
+                        </label>
+
+                        <input
+                            type="email"
+                            required
+                            placeholder="you@example.com"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Phone
+                        </label>
+
+                        <input
+                            required
+                            placeholder="+91 XXXXX XXXXX"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            required
+                            placeholder="Create password"
+                        >
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary full"
+                    >
+                        Create Account
+                    </button>
+
+
+                </form>
+
+
+                <p class="switch">
+
+                    Already registered?
+
+                    <a onclick="showPage('login')">
+                        Log in
+                    </a>
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     DOCTORS PAGE
+===================================================== -->
+
+<section
+    id="doctors"
+    class="page"
+>
+
+
+    <div class="container">
+
+
+        <div class="page-header">
+
+            <span class="badge">
+                OUR SPECIALISTS
+            </span>
+
+            <h1>
+                Find your doctor
+            </h1>
+
+            <p>
+                Search by doctor name or department.
+            </p>
+
+        </div>
+
+
+        <div class="doctor-tools">
+
+            <input
+                id="doctorSearch"
+                placeholder="Search doctor..."
+                oninput="filterDoctors()"
+            >
+
+
+            <select
+                id="departmentFilter"
+                onchange="filterDoctors()"
+            >
+
+                <option value="all">
+                    All Departments
+                </option>
+
+                <option value="Cardiology">
+                    Cardiology
+                </option>
+
+                <option value="Dermatology">
+                    Dermatology
+                </option>
+
+                <option value="Orthopedics">
+                    Orthopedics
+                </option>
+
+                <option value="Neurology">
+                    Neurology
+                </option>
+
+                <option value="Pediatrics">
+                    Pediatrics
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            class="grid"
+            id="doctorGrid"
+        ></div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     BOOKING PAGE
+===================================================== -->
+
+<section
+    id="booking"
+    class="page"
+>
+
+
+    <div class="container">
+
+
+        <div class="page-header">
+
+            <span class="badge">
+                BOOK APPOINTMENT
+            </span>
+
+            <h1>
+                Choose your appointment
+            </h1>
+
+            <p>
+                Select doctor, date and available time.
+            </p>
+
+        </div>
+
+
+        <div class="booking-layout">
+
+
+            <div class="booking-card">
+
+
+                <div class="form-group">
+
+                    <label>
+                        Department
+                    </label>
+
+                    <select
+                        id="bookingDepartment"
+                        onchange="loadBookingDoctors()"
+                    >
+
+                        <option>
+                            Cardiology
+                        </option>
+
+                        <option>
+                            Dermatology
+                        </option>
+
+                        <option>
+                            Orthopedics
+                        </option>
+
+                        <option>
+                            Neurology
+                        </option>
+
+                        <option>
+                            Pediatrics
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Doctor
+                    </label>
+
+                    <select id="bookingDoctor">
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Appointment Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="appointmentDateInput"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Available Time
+                    </label>
+
+
+                    <div class="slots">
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            09:00 AM
+                        </button>
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            10:30 AM
+                        </button>
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            12:00 PM
+                        </button>
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            02:30 PM
+                        </button>
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            04:00 PM
+                        </button>
+
+
+                        <button
+                            class="slot"
+                            onclick="selectSlot(this)"
+                        >
+                            05:30 PM
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary full"
+                    onclick="bookAppointment()"
+                >
+                    Confirm Appointment →
+                </button>
+
+
+            </div>
+
+
+
+            <div class="summary-box">
+
+                <span class="badge">
+                    LIVE QUEUE
+                </span>
+
+                <h2 style="margin-top:8px">
+                    What happens next?
+                </h2>
+
+                <p
+                    class="muted"
+                    style="
+                    margin-top:8px;
+                    line-height:1.6;
+                    font-size:13px;
+                    "
+                >
+
+                    After confirmation, you receive
+                    a token number and estimated
+                    queue position.
+
+                </p>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Patients ahead
+                    </span>
+
+                    <b>
+                        7
+                    </b>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Estimated wait
+                    </span>
+
+                    <b>
+                        84 min
+                    </b>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Queue updates
+                    </span>
+
+                    <b style="color:var(--green)">
+                        LIVE
+                    </b>
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     LIVE APPOINTMENT PAGE
+===================================================== -->
+
+<section
+    id="appointment"
+    class="page"
+>
+
+
+    <div class="container">
+
+
+        <div class="page-header">
+
+            <span class="badge">
+                LIVE APPOINTMENT
+            </span>
+
+            <h1>
+                Your place in the queue
+            </h1>
+
+            <p>
+                Track how many patients are left before your turn.
+            </p>
+
+        </div>
+
+
+        <div class="queue-layout">
+
+
+            <div class="queue-card center">
+
+
+                <span class="status">
+                    CONFIRMED
+                </span>
+
+
+                <h2
+                    id="liveDoctor"
+                    style="margin-top:18px"
+                >
+                    Dr. Ananya Sharma
+                </h2>
+
+
+                <p
+                    class="muted"
+                    id="liveDetails"
+                    style="margin-top:6px"
+                >
+                    Cardiology · Today · 10:30 AM
+                </p>
+
+
+                <div
+                    class="token"
+                    id="tokenNumber"
+                >
+                    #08
+                </div>
+
+
+                <p class="muted">
+                    Your queue token
+                </p>
+
+
+                <div class="progress">
+
+                    <span
+                        id="progressBar"
+                    ></span>
+
+                </div>
+
+
+                <div class="queue-stats">
+
+
+                    <div class="queue-stat">
+
+                        <strong id="patientsAhead">
+                            7
+                        </strong>
+
+                        <span>
+                            patients ahead
+                        </span>
+
+                    </div>
+
+
+                    <div class="queue-stat">
+
+                        <strong id="waitingTime">
+                            84 min
+                        </strong>
+
+                        <span>
+                            estimated wait
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    class="btn btn-primary full"
+                    onclick="nextPatient()"
+                >
+                    Simulate Next Patient →
+                </button>
+
+
+                <p
+                    class="muted"
+                    style="
+                    font-size:10px;
+                    margin-top:10px;
+                    "
+                >
+
+                    Demo feature:
+                    in the real system this will
+                    update automatically from the
+                    doctor's dashboard.
+
+                </p>
+
+
+            </div>
+
+
+
+            <div class="queue-card">
+
+
+                <span class="badge">
+                    APPOINTMENT JOURNEY
+                </span>
+
+
+                <div class="timeline">
+
+
+                    <div class="timeline-item">
+
+                        <b>
+                            Appointment booked
+                        </b>
+
+                        <small>
+                            Your slot is reserved.
+                        </small>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <b>
+                            Waiting in queue
+                        </b>
+
+                        <small>
+                            Patients ahead are being served.
+                        </small>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <b>
+                            You're next
+                        </b>
+
+                        <small>
+                            We'll notify you when to proceed.
+                        </small>
+
+                    </div>
+
+
+                    <div class="timeline-item">
+
+                        <b>
+                            Consultation
+                        </b>
+
+                        <small>
+                            Meet your doctor.
+                        </small>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    class="btn btn-outline full"
+                    onclick="showPage('dashboard')"
+                >
+                    Go to Dashboard
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
+
+<section
+    id="dashboard"
+    class="page"
+>
+
+
+    <div class="dashboard">
+
+
+        <aside class="sidebar">
+
+
+            <a
+                class="active"
+                onclick="showPage('dashboard')"
+            >
+                ⌂ Dashboard
+            </a>
+
+
+            <a onclick="showPage('doctors')">
+                ♙ Find Doctors
+            </a>
+
+
+            <a onclick="showPage('booking')">
+                ＋ Book Appointment
+            </a>
+
+
+            <a onclick="showPage('appointment')">
+                ◷ My Appointment
+            </a>
+
+
+            <a>
+                ▣ Medical Records
+            </a>
+
+
+            <a>
+                ⚙ Profile
+            </a>
+
+
+        </aside>
+
+
+        <main class="dashboard-main">
+
+
+            <span class="badge">
+                PATIENT DASHBOARD
+            </span>
+
+
+            <h1>
+                Hello,
+                <span id="dashboardName">
+                    Patient
+                </span>
+                👋
+            </h1>
+
+
+            <p
+                class="muted"
+                style="margin-top:7px"
+            >
+                Here's what's happening with your healthcare.
+            </p>
+
+
+            <div class="metrics">
+
+
+                <div class="metric">
+
+                    <span>
+                        Upcoming
+                    </span>
+
+                    <strong>
+                        01
+                    </strong>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <span>
+                        Completed
+                    </span>
+
+                    <strong>
+                        08
+                    </strong>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <span>
+                        Cancelled
+                    </span>
+
+                    <strong>
+                        01
+                    </strong>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <span>
+                        Records
+                    </span>
+
+                    <strong>
+                        12
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="dashboard-appointment">
+
+
+                <div class="dash-head">
+
+
+                    <div>
+
+                        <span class="badge">
+                            NEXT APPOINTMENT
+                        </span>
+
+                        <h2 style="margin-top:7px">
+                            Dr. Ananya Sharma
+                        </h2>
+
+                        <p
+                            class="muted"
+                            style="margin-top:5px"
+                        >
+                            Cardiology · Today · 10:30 AM
+                        </p>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-primary"
+                        onclick="showPage('appointment')"
+                    >
+                        Track My Turn
+                    </button>
+
+
+                </div>
+
+
+                <div class="queue-stats">
+
+
+                    <div class="queue-stat">
+
+                        <strong>
+                            #08
+                        </strong>
+
+                        <span>
+                            Your token
+                        </span>
+
+                    </div>
+
+
+                    <div class="queue-stat">
+
+                        <strong id="dashPatients">
+                            7
+                        </strong>
+
+                        <span>
+                            patients ahead
+                        </span>
+
+                    </div>
+
+
+                    <div class="queue-stat">
+
+                        <strong id="dashWait">
+                            84 min
+                        </strong>
+
+                        <span>
+                            estimated wait
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <div class="table">
+
+
+                <table>
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Doctor
+                            </th>
+
+                            <th>
+                                Department
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        <tr>
+
+                            <td>
+                                Dr. Ananya Sharma
+                            </td>
+
+                            <td>
+                                Cardiology
+                            </td>
+
+                            <td>
+                                Today
+                            </td>
+
+                            <td>
+
+                                <span class="pill confirmed">
+                                    Confirmed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Dr. Rahul Mehta
+                            </td>
+
+                            <td>
+                                Dermatology
+                            </td>
+
+                            <td>
+                                12 Oct 2026
+                            </td>
+
+                            <td>
+
+                                <span class="pill pending">
+                                    Pending
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Dr. Priya Sen
+                            </td>
+
+                            <td>
+                                Orthopedics
+                            </td>
+
+                            <td>
+                                04 Sep 2026
+                            </td>
+
+                            <td>
+
+                                <span class="pill confirmed">
+                                    Completed
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <span>
+        © 2026 MediCare · College Project
+    </span>
+
+    <span>
+        Better care. Less waiting.
+    </span>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   DOCTOR DATA
+===================================================== */
+
+const doctors = [
+
+    {
+        name:"Dr. Ananya Sharma",
+        dept:"Cardiology",
+        rating:"4.9",
+        experience:"12 years",
+        patients:"18",
+        icon:"👩‍⚕️"
+    },
+
+    {
+        name:"Dr. Rahul Mehta",
+        dept:"Dermatology",
+        rating:"4.8",
+        experience:"9 years",
+        patients:"14",
+        icon:"👨‍⚕️"
+    },
+
+    {
+        name:"Dr. Priya Sen",
+        dept:"Orthopedics",
+        rating:"4.9",
+        experience:"15 years",
+        patients:"21",
+        icon:"👩‍⚕️"
+    },
+
+    {
+        name:"Dr. Arjun Kapoor",
+        dept:"Neurology",
+        rating:"4.7",
+        experience:"11 years",
+        patients:"16",
+        icon:"👨‍⚕️"
+    },
+
+    {
+        name:"Dr. Neha Roy",
+        dept:"Pediatrics",
+        rating:"4.9",
+        experience:"10 years",
+        patients:"20",
+        icon:"👩‍⚕️"
+    },
+
+    {
+        name:"Dr. Vikram Das",
+        dept:"Cardiology",
+        rating:"4.8",
+        experience:"13 years",
+        patients:"19",
+        icon:"👨‍⚕️"
+    }
+
+];
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+function showPage(pageId){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(function(page){
+
+            page.classList.remove("active-page");
+
+        });
+
+
+    const page =
+        document.getElementById(pageId);
+
+
+    if(page){
+
+        page.classList.add("active-page");
+
+    }
+
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+
+    document
+        .querySelectorAll(".nav-links a")
+        .forEach(function(link){
+
+            link.classList.remove("active");
+
+        });
+
+
+    const nav =
+        document.getElementById(
+            "nav-" + pageId
+        );
+
+
+    if(nav){
+
+        nav.classList.add("active");
+
+    }
+
+
+    if(pageId === "doctors"){
+
+        renderDoctors();
+
+    }
+
+
+    if(pageId === "booking"){
+
+        loadBookingDoctors();
+
+    }
+
+}
+
+
+
+/* =====================================================
+   DOCTOR DISPLAY
+===================================================== */
+
+function renderDoctors(list = doctors){
+
+    const grid =
+        document.getElementById("doctorGrid");
+
+
+    if(!grid){
+
+        return;
+
+    }
+
+
+    grid.innerHTML = "";
+
+
+    list.forEach(function(doctor){
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "doctor-card";
+
+
+        card.innerHTML = `
+
+            <div class="doctor-top">
+
+                <div class="doctor-avatar">
+                    ${doctor.icon}
+                </div>
+
+                <div class="doctor-info">
+
+                    <h3>
+                        ${doctor.name}
+                    </h3>
+
+                    <div class="speciality">
+                        ${doctor.dept}
+                    </div>
+
+                    <div class="rating">
+
+                        <span>
+                            ★
+                        </span>
+
+                        ${doctor.rating}
+
+                    </div>
+
+                    <div class="doctor-meta">
+
+                        ${doctor.experience}
+                        experience
+
+                        ·
+
+                        ${doctor.patients}
+                        patients today
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="btn btn-primary"
+                onclick="selectDoctor('${doctor.name}','${doctor.dept}')"
+            >
+
+                Book Appointment
+
+            </button>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+
+/* =====================================================
+   FILTER DOCTORS
+===================================================== */
+
+function filterDoctors(){
+
+    const search =
+        document
+        .getElementById("doctorSearch")
+        .value
+        .toLowerCase();
+
+
+    const department =
+        document
+        .getElementById("departmentFilter")
+        .value;
+
+
+    const filtered =
+        doctors.filter(function(doctor){
+
+            const matchesSearch =
+                doctor.name
+                .toLowerCase()
+                .includes(search)
+                ||
+                doctor.dept
+                .toLowerCase()
+                .includes(search);
+
+
+            const matchesDepartment =
+                department === "all"
+                ||
+                doctor.dept === department;
+
+
+            return matchesSearch &&
+                   matchesDepartment;
+
+        });
+
+
+    renderDoctors(filtered);
+
+}
+
+
+
+/* =====================================================
+   SELECT DOCTOR
+===================================================== */
+
+function selectDoctor(name,department){
+
+    localStorage.setItem(
+        "selectedDoctor",
+        name
+    );
+
+
+    localStorage.setItem(
+        "selectedDepartment",
+        department
+    );
+
+
+    showPage("booking");
+
+
+    setTimeout(function(){
+
+        const dept =
+            document.getElementById(
+                "bookingDepartment"
+            );
+
+
+        dept.value =
+            department;
+
+
+        loadBookingDoctors();
+
+    },100);
+
+}
+
+
+
+/* =====================================================
+   LOAD BOOKING DOCTORS
+===================================================== */
+
+function loadBookingDoctors(){
+
+    const department =
+        document.getElementById(
+            "bookingDepartment"
+        );
+
+
+    const doctorSelect =
+        document.getElementById(
+            "bookingDoctor"
+        );
+
+
+    if(!department || !doctorSelect){
+
+        return;
+
+    }
+
+
+    doctorSelect.innerHTML = "";
+
+
+    const selectedDepartment =
+        department.value;
+
+
+    doctors
+    .filter(function(doctor){
+
+        return doctor.dept === selectedDepartment;
+
+    })
+    .forEach(function(doctor){
+
+        const option =
+            document.createElement("option");
+
+
+        option.value =
+            doctor.name;
+
+
+        option.textContent =
+            doctor.name;
+
+
+        doctorSelect.appendChild(option);
+
+    });
+
+
+    const savedDoctor =
+        localStorage.getItem(
+            "selectedDoctor"
+        );
+
+
+    if(savedDoctor){
+
+        for(
+            let i=0;
+            i<doctorSelect.options.length;
+            i++
+        ){
+
+            if(
+                doctorSelect.options[i].value
+                ===
+                savedDoctor
+            ){
+
+                doctorSelect.selectedIndex =
+                    i;
+
+            }
+
+        }
+
+    }
+
+}
+
+
+
+/* =====================================================
+   SLOT SELECTION
+===================================================== */
+
+let selectedSlot = "";
+
+
+function selectSlot(button){
+
+    document
+    .querySelectorAll(".slot")
+    .forEach(function(slot){
+
+        slot.classList.remove("selected");
+
+    });
+
+
+    button.classList.add("selected");
+
+
+    selectedSlot =
+        button.textContent.trim();
+
+}
+
+
+
+/* =====================================================
+   BOOK APPOINTMENT
+===================================================== */
+
+function bookAppointment(){
+
+    const doctor =
+        document.getElementById(
+            "bookingDoctor"
+        ).value;
+
+
+    const date =
+        document.getElementById(
+            "appointmentDateInput"
+        ).value;
+
+
+    if(!date){
+
+        showToast(
+            "Please select an appointment date."
+        );
+
+        return;
+
+    }
+
+
+    if(!selectedSlot){
+
+        showToast(
+            "Please select an available time."
+        );
+
+        return;
+
+    }
+
+
+    localStorage.setItem(
+        "appointmentDoctor",
+        doctor
+    );
+
+
+    localStorage.setItem(
+        "appointmentDate",
+        date
+    );
+
+
+    localStorage.setItem(
+        "appointmentTime",
+        selectedSlot
+    );
+
+
+    localStorage.setItem(
+        "appointmentBooked",
+        "true"
+    );
+
+
+    /* Initial queue */
+
+    localStorage.setItem(
+        "patientsAhead",
+        "7"
+    );
+
+
+    localStorage.setItem(
+        "waitingTime",
+        "84"
+    );
+
+
+    showToast(
+        "Appointment confirmed! 🎉"
+    );
+
+
+    setTimeout(function(){
+
+        showPage("appointment");
+
+        updateAppointmentDisplay();
+
+    },1000);
+
+}
+
+
+
+/* =====================================================
+   UPDATE LIVE APPOINTMENT
+===================================================== */
+
+function updateAppointmentDisplay(){
+
+    const doctor =
+        localStorage.getItem(
+            "appointmentDoctor"
+        )
+        ||
+        "Dr. Ananya Sharma";
+
+
+    const date =
+        localStorage.getItem(
+            "appointmentDate"
+        )
+        ||
+        "Today";
+
+
+    const time =
+        localStorage.getItem(
+            "appointmentTime"
+        )
+        ||
+        "10:30 AM";
+
+
+    const patients =
+        parseInt(
+            localStorage.getItem(
+                "patientsAhead"
+            )
+            ||
+            "7"
+        );
+
+
+    const wait =
+        parseInt(
+            localStorage.getItem(
+                "waitingTime"
+            )
+            ||
+            "84"
+        );
+
+
+    document.getElementById(
+        "liveDoctor"
+    ).textContent = doctor;
+
+
+    document.getElementById(
+        "liveDetails"
+    ).textContent =
+        "Cardiology · " +
+        date +
+        " · " +
+        time;
+
+
+    document.getElementById(
+        "patientsAhead"
+    ).textContent =
+        patients;
+
+
+    document.getElementById(
+        "waitingTime"
+    ).textContent =
+        wait + " min";
+
+
+    document.getElementById(
+        "dashPatients"
+    ).textContent =
+        patients;
+
+
+    document.getElementById(
+        "dashWait"
+    ).textContent =
+        wait + " min";
+
+
+    const progress =
+        Math.max(
+            5,
+            100 - (patients * 6)
+        );
+
+
+    document.getElementById(
+        "progressBar"
+    ).style.width =
+        progress + "%";
+
+}
+
+
+
+/* =====================================================
+   NEXT PATIENT
+===================================================== */
+
+function nextPatient(){
+
+    let patients =
+        parseInt(
+            localStorage.getItem(
+                "patientsAhead"
+            )
+            ||
+            "7"
+        );
+
+
+    let wait =
+        parseInt(
+            localStorage.getItem(
+                "waitingTime"
+            )
+            ||
+            "84"
+        );
+
+
+    if(patients > 0){
+
+        patients--;
+
+        wait =
+            Math.max(
+                0,
+                wait - 12
+            );
+
+    }
+
+
+    localStorage.setItem(
+        "patientsAhead",
+        patients
+    );
+
+
+    localStorage.setItem(
+        "waitingTime",
+        wait
+    );
+
+
+    updateAppointmentDisplay();
+
+
+    if(patients === 0){
+
+        showToast(
+            "You're next! Please be ready. 🩺"
+        );
+
+    }
+
+    else{
+
+        showToast(
+            "Queue updated: " +
+            patients +
+            " patients ahead."
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+function loginUser(event){
+
+    event.preventDefault();
+
+
+    const email =
+        document.getElementById(
+            "loginEmail"
+        ).value;
+
+
+    const name =
+        email
+        .split("@")[0];
+
+
+    const formattedName =
+        name.charAt(0).toUpperCase()
+        +
+        name.slice(1);
+
+
+    localStorage.setItem(
+        "userName",
+        formattedName
+    );
+
+
+    showToast(
+        "Login successful! 👋"
+    );
+
+
+    setTimeout(function(){
+
+        showPage("dashboard");
+
+        updateUserName();
+
+    },700);
+
+}
+
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+function registerUser(event){
+
+    event.preventDefault();
+
+
+    const name =
+        document.getElementById(
+            "registerName"
+        ).value;
+
+
+    localStorage.setItem(
+        "userName",
+        name
+    );
+
+
+    showToast(
+        "Account created successfully! 🎉"
+    );
+
+
+    setTimeout(function(){
+
+        showPage("dashboard");
+
+        updateUserName();
+
+    },700);
+
+}
+
+
+
+/* =====================================================
+   USER NAME
+===================================================== */
+
+function updateUserName(){
+
+    const name =
+        localStorage.getItem(
+            "userName"
+        )
+        ||
+        "Patient";
+
+
+    const element =
+        document.getElementById(
+            "dashboardName"
+        );
+
+
+    if(element){
+
+        element.textContent =
+            name;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(message){
+
+    const toast =
+        document.querySelector(
+            ".toast"
+        );
+
+
+    if(!toast){
+
+        createToast(message);
+
+        return;
+
+    }
+
+
+    toast.textContent =
+        message;
+
+
+    toast.classList.add(
+        "show"
+    );
+
+
+    setTimeout(function(){
+
+        toast.classList.remove(
+            "show"
+        );
+
+    },2500);
+
+}
+
+
+
+/* =====================================================
+   CREATE TOAST
+===================================================== */
+
+function createToast(message){
+
+    const toast =
+        document.createElement(
+            "div"
+        );
+
+
+    toast.className =
+        "toast show";
+
+
+    toast.textContent =
+        message;
+
+
+    document.body.appendChild(
+        toast
+    );
+
+
+    setTimeout(function(){
+
+        toast.classList.remove(
+            "show"
+        );
+
+    },2500);
+
+}
+
+
+
+/* =====================================================
+   INITIALIZATION
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        renderDoctors();
+
+        loadBookingDoctors();
+
+        updateAppointmentDisplay();
+
+        updateUserName();
+
+
+        const today =
+            new Date()
+            .toISOString()
+            .split("T")[0];
+
+
+        const dateInput =
+            document.getElementById(
+                "appointmentDateInput"
+            );
+
+
+        if(dateInput){
+
+            dateInput.min =
+                today;
+
+        }
+
+
+        /* Restore selected department */
+
+        const savedDepartment =
+            localStorage.getItem(
+                "selectedDepartment"
+            );
+
+
+        const department =
+            document.getElementById(
+                "bookingDepartment"
+            );
+
+
+        if(
+            savedDepartment &&
+            department
+        ){
+
+            department.value =
+                savedDepartment;
+
+            loadBookingDoctors();
+
+        }
+
+    }
+);
+
+</script>
+
+
+<!-- TOAST ELEMENT -->
+
+<div class="toast"></div>
+
+
+</body>
+
+</html>
+
